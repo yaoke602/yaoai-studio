@@ -1,0 +1,31 @@
+server:
+  port: 8088
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  application:
+    name: yaoai-studio-server
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3307/yaoai_studio?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
+    username: ${SPRING_DATASOURCE_USERNAME:yaoai}
+    password: ${SPRING_DATASOURCE_PASSWORD:yaoai_pass}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+yaoai:
+  assets:
+    awesome-gpt-image-2:
+      images-dir: ${AWESOME_GPT_IMAGE_2_IMAGES_DIR:../data/gallery/images}
+  models:
+    agnes:
+      enabled: ${AGNES_ENABLED:true}
+      base-url: ${AGNES_BASE_URL:https://apihub.agnes-ai.com/v1}
+      api-key: ${AGNES_API_KEY:}
+      image-model: ${AGNES_IMAGE_MODEL:agnes-image-2.1-flash}
+      image-endpoint: ${AGNES_IMAGE_ENDPOINT:/images/generations}
+      resolve-ip: ${AGNES_RESOLVE_IP:}

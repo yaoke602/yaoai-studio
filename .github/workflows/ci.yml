@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Test backend
+        working-directory: yaoai-studio-server
+        run: mvn test
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: yaoai-studio-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: yaoai-studio-web
+        run: npm ci
+
+      - name: Test frontend
+        working-directory: yaoai-studio-web
+        run: npm run test:run
+
+      - name: Build frontend
+        working-directory: yaoai-studio-web
+        run: npm run build

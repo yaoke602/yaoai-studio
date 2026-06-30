@@ -1,0 +1,36 @@
+# Env and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime files
+.runtime/
+.superpowers/
+.playwright-cli/
+logs/
+*.log
+
+# Java / Maven
+target/
+*.class
+
+# Node / Vite
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local database files
+data/yaoai-studio*
+yaoai-studio-server/data/
+
+# Internal planning artifacts
+docs/superpowers/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

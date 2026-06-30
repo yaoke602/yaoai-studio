@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: yaoai-studio-mysql
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-yaoai_studio}
+      MYSQL_USER: ${MYSQL_USER:-yaoai}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-yaoai_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_pass}
+    ports:
+      - "3307:3306"
+    volumes:
+      - yaoai-studio-mysql:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  yaoai-studio-mysql:
