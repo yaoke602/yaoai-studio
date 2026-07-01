@@ -6,6 +6,8 @@ YaoAI Studio 是一个面向 AI 生图工作流的轻量创作台。当前 MVP �
 
 ## 当前范围
 
+注册地址：https://platform.agnes-ai.com/
+
 - Agnes 文生图接入，支持 OpenAI 兼容风格的远程图片生成接口。
 - `awesome-gpt-image-2` 提示词模板和 65 个精选案例。
 - 仓库内置案例图片，通过后端代理 `/api/assets/awesome-gpt-image-2/images/{file}` 访问。
