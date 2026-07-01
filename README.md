@@ -19,7 +19,49 @@ YaoAI Studio 是一个面向 AI 生图工作流的轻量创作台。当前 MVP �
 - 数据库：MySQL 8，本地开发可用 H2
 - 部署基础：Docker Compose
 
-## 快速启动
+## 一键 Docker 启动
+
+复制环境变量文件，并填写自己的 `AGNES_API_KEY`。
+
+Windows PowerShell：
+
+```powershell
+copy .env.example .env
+```
+
+Linux / macOS：
+
+```bash
+cp .env.example .env
+```
+
+启动完整应用：
+
+```bash
+docker compose up -d --build
+```
+
+打开 <http://localhost:8282>。
+
+常用命令：
+
+```bash
+docker compose ps
+docker compose logs -f web server mysql
+docker compose down
+```
+
+需要删除数据库数据并重新开始时执行：
+
+```bash
+docker compose down -v
+```
+
+> `down -v` 会永久删除本地 MySQL 数据卷。
+
+如果 `8282` 端口被占用，可以在 `.env` 中修改 `APP_PORT`。使用 `docker compose ps` 查看健康状态；后端或 Agnes 配置问题查看 `docker compose logs server`，数据库问题查看 `docker compose logs mysql`。
+
+## 本地开发启动
 
 先复制环境变量文件，并填入自己的 Agnes Key。
 
@@ -68,6 +110,8 @@ npm run dev
 - 后端：`http://localhost:8088`
 - MySQL：`localhost:3307`
 
+这套方式只由 Docker 启动 MySQL，前端和后端仍在宿主机运行，适合日常调试。完整 Docker 模式统一使用 `http://localhost:8282`，且不向宿主机暴露后端端口。
+
 如果只是想快速看页面和接口，不想启动 MySQL，可以用 H2：
 
 ```powershell
@@ -79,6 +123,7 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=local-h2"
 
 | 变量 | 说明 | 默认值 |
 | --- | --- | --- |
+| `APP_PORT` | 完整 Docker 模式的 Web 入口端口 | `8282` |
 | `AGNES_API_KEY` | Agnes API Key，需要自行申请 | 空 |
 | `AGNES_BASE_URL` | Agnes OpenAI 兼容接口地址 | `https://apihub.agnes-ai.com/v1` |
 | `AGNES_IMAGE_MODEL` | 图片模型 | `agnes-image-2.1-flash` |
@@ -112,8 +157,9 @@ npm run build
 data/gallery/images/              # 精选案例图片
 db/                               # 模板和案例 SQL 备份
 docs/images/                      # README 展示图
-yaoai-studio-server/              # Spring Boot 后端
-yaoai-studio-web/                 # Vue 3 前端
+yaoai-studio-server/              # Spring Boot 后端及 Dockerfile
+yaoai-studio-web/                 # Vue 3 前端、Dockerfile 和 Nginx 配置
+docker-compose.yml                # MySQL-only 调试与完整三容器编排
 ```
 
 ## 第三方素材
