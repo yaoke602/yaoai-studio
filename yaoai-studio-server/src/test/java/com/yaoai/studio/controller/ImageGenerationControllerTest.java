@@ -74,6 +74,25 @@ class ImageGenerationControllerTest {
   }
 
   @Test
+  void allowsDockerWebOriginToGenerateImage() throws Exception {
+    ImageGenerateRequest request = new ImageGenerateRequest(
+        "agnes-free", "prompt-docker", "1024x1024", List.of(), null, null);
+    ImageGenerateResponse response = new ImageGenerateResponse(
+        14L, "SUCCEEDED", "https://img/14.png", "agnes-free", "agnes");
+    when(imageGenerationService.generate("visitor-docker", request)).thenReturn(response);
+
+    mockMvc.perform(post("/api/images/generate")
+            .header("Origin", "http://localhost:8282")
+            .header("X-Visitor-Id", "visitor-docker")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(request)))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.id").value(14));
+
+    verify(imageGenerationService).generate("visitor-docker", request);
+  }
+
+  @Test
   void generatesUuidVisitorIdWhenHeaderIsMissing() throws Exception {
     ImageGenerateRequest request = new ImageGenerateRequest(
         "agnes-free", "prompt-13", null, List.of(), null, null);

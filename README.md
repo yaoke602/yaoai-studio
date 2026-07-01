@@ -63,7 +63,7 @@ docker compose down -v
 
 ## 本地开发启动
 
-先复制环境变量文件，并填入自己的 Agnes Key。
+先复制环境变量文件，并填入自己的 Agnes Key。注册地址：https://platform.agnes-ai.com/
 
 Windows PowerShell：
 
@@ -124,6 +124,7 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=local-h2"
 | 变量 | 说明 | 默认值 |
 | --- | --- | --- |
 | `APP_PORT` | 完整 Docker 模式的 Web 入口端口 | `8282` |
+| `CORS_ALLOWED_ORIGIN_PATTERNS` | 后端允许的前端来源，多个值使用逗号分隔 | `http://localhost:*,http://127.0.0.1:*` |
 | `AGNES_API_KEY` | Agnes API Key，需要自行申请 | 空 |
 | `AGNES_BASE_URL` | Agnes OpenAI 兼容接口地址 | `https://apihub.agnes-ai.com/v1` |
 | `AGNES_IMAGE_MODEL` | 图片模型 | `agnes-image-2.1-flash` |

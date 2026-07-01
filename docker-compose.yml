@@ -40,6 +40,7 @@ services:
       AGNES_IMAGE_MODEL: ${AGNES_IMAGE_MODEL:-agnes-image-2.1-flash}
       AGNES_IMAGE_ENDPOINT: ${AGNES_IMAGE_ENDPOINT:-/images/generations}
       AGNES_RESOLVE_IP: ${AGNES_RESOLVE_IP:-}
+      CORS_ALLOWED_ORIGIN_PATTERNS: ${CORS_ALLOWED_ORIGIN_PATTERNS:-http://localhost:*,http://127.0.0.1:*}
       AWESOME_GPT_IMAGE_2_IMAGES_DIR: /app/data/gallery/images
     volumes:
       - ./data/gallery/images:/app/data/gallery/images:ro

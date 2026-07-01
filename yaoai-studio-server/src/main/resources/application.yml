@@ -18,6 +18,8 @@ spring:
       encoding: UTF-8
 
 yaoai:
+  web:
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://127.0.0.1:*}
   assets:
     awesome-gpt-image-2:
       images-dir: ${AWESOME_GPT_IMAGE_2_IMAGES_DIR:../data/gallery/images}
