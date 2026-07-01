@@ -31,7 +31,7 @@ FROM docker.m.daocloud.io/library/eclipse-temurin:17-jre-alpine
 RUN addgroup -S yaoai && adduser -S -G yaoai yaoai
 WORKDIR /app
 
-COPY --from=builder --chown=yaoai:yaoai /workspace/target/yaoai-studio-server-0.0.1-SNAPSHOT.jar /app/app.jar
+COPY --from=builder --chown=yaoai:yaoai /workspace/target/*.jar /app/app.jar
 
 USER yaoai
 EXPOSE 8088
