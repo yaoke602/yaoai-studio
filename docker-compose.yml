@@ -1,12 +1,13 @@
 services:
   mysql:
-    image: mysql:8.0
+    image: docker.m.daocloud.io/library/mysql:8.0
     container_name: yaoai-studio-mysql
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-yaoai_studio}
       MYSQL_USER: ${MYSQL_USER:-yaoai}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-yaoai_pass}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_pass}
+      TZ: Asia/Shanghai
     ports:
       - "3307:3306"
     volumes:
@@ -14,6 +15,62 @@ services:
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ./yaoai-studio-server
+      dockerfile: Dockerfile
+    container_name: yaoai-studio-server
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-yaoai_studio}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-yaoai}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-yaoai_pass}
+      AGNES_ENABLED: ${AGNES_ENABLED:-true}
+      AGNES_API_KEY: ${AGNES_API_KEY:-}
+      AGNES_BASE_URL: ${AGNES_BASE_URL:-https://apihub.agnes-ai.com/v1}
+      AGNES_IMAGE_MODEL: ${AGNES_IMAGE_MODEL:-agnes-image-2.1-flash}
+      AGNES_IMAGE_ENDPOINT: ${AGNES_IMAGE_ENDPOINT:-/images/generations}
+      AGNES_RESOLVE_IP: ${AGNES_RESOLVE_IP:-}
+      AWESOME_GPT_IMAGE_2_IMAGES_DIR: /app/data/gallery/images
+    volumes:
+      - ./data/gallery/images:/app/data/gallery/images:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8088/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./yaoai-studio-web
+      dockerfile: Dockerfile
+    container_name: yaoai-studio-web
+    ports:
+      - "${APP_PORT:-8282}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
 
 volumes:
   yaoai-studio-mysql:
